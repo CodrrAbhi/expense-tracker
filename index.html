@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>Expense Tracker</h1>
+        <span style="color: var(--muted)">with Selectable & Editable Tags</span>
+      </header>
+
+      <!-- LEFT -->
+      <section class="card">
+        <label>Add Income (₹)</label>
+        <div class="input-row">
+          <input id="income" type="number" min="0" placeholder="e.g. 50000" />
+          <button id="add-income">Add</button>
+        </div>
+        <br />
+        <div class="input-row">
+          <div class="input-box">
+            <label>Amount (₹)</label>
+            <input id="amt" type="number" min="0" step="0.01" />
+          </div>
+          <div class="input-box">
+            <label>Date</label>
+            <input id="date" type="date" />
+          </div>
+        </div>
+        <br />
+
+        <label>Categories (Tags)</label>
+        <div id="tag-list" class="tag-list"></div>
+        <div class="input-row">
+          <input id="new-tag" placeholder="Add new tag..." />
+          <button id="add-tag">Add</button>
+        </div>
+
+        <div class="button-row">
+          <button id="add-expense">Add Expense</button>
+          <button id="clear-all" class="btn-ghost">Clear All</button>
+        </div>
+
+        <div class="summary">
+          <div class="box">
+            <div>Total Income</div>
+            <div id="income-display" class="total-amount">₹0.00</div>
+          </div>
+          <div class="box">
+            <div>Total Spent</div>
+            <div id="spent" class="total-amount">₹0.00</div>
+          </div>
+          <div class="box">
+            <div>Balance</div>
+            <div id="balance" class="total-amount">₹0.00</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 15px; color: var(--accent)">Recent Expenses</h3>
+        <div id="recent-list"></div>
+
+        <div class="toggle-all" id="toggle-all">▼ Show All Expenses</div>
+        <div id="all-list" style="display: none"></div>
+      </section>
+
+      <!-- RIGHT -->
+      <section class="card">
+        <canvas id="pieChart"></canvas>
+      </section>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
